@@ -1,0 +1,3 @@
+-r requirements.txt
+-r ../gateway/test-requirements.txt
+colorama==0.4.6 ; sys_platform == "win32"

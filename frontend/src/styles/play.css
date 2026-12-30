@@ -1,0 +1,606 @@
+.open-play,
+.modelbar .capacity,
+.tool,
+.actions button,
+.latest,
+.pick,
+.modelbar,
+.actions,
+.finder,
+.history > div,
+.history button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.open-play {
+  font-weight: 500;
+  font-size: 14px;
+  margin: 10px 0 20px;
+}
+.directory {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.public .directory {
+  padding: 64px 0 100px;
+}
+.directory > p {
+  margin: 12px 0 28px;
+}
+.directory a:not(.button),
+.welcome a,
+.notices button,
+.rich a,
+.open-play:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--text);
+}
+.finder {
+  display: flex;
+  border: 1px solid var(--border);
+  padding: 0 14px;
+  background: var(--sidebar);
+  border-radius: 9px;
+  margin: 24px 0;
+  color: var(--muted);
+}
+.finder input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 6px;
+  color: var(--text);
+}
+.modelgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 355px), 1fr));
+  gap: 18px;
+  margin: 18px 0;
+  align-items: start;
+}
+.modelcard {
+  padding: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 12px;
+}
+.modelcard .row,
+.modelcard h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modelcard h2 {
+  font-size: 19px;
+  user-select: all;
+}
+.modelcard p,
+.sheet p {
+  font-size: 14px;
+}
+.modelcard .button {
+  margin-top: 6px;
+}
+.modelcard details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 4px;
+}
+.modelcard dl,
+.stats dl {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.modelcard dl > div,
+.stats dl > div {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+.modelcard dd,
+.stats dd {
+  text-align: right;
+}
+.modelcard .tools {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.console:has(.lab) {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.console main:has(.lab) {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+}
+.lab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.labhead,
+.modelbar {
+  padding: 18px clamp(16px, 3vw, 48px);
+}
+.labhead {
+  border-bottom: 1px solid var(--line);
+}
+.labhead h1 {
+  font-size: 24px;
+}
+.modelbar {
+  display: flex;
+  flex-wrap: wrap;
+  padding-block: 12px;
+  gap: 12px;
+}
+.pick {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+}
+.pick svg {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+.pick select {
+  font: 14px var(--font-mono);
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 10px 35px 10px 13px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.modelbar .capacity {
+  margin-left: auto;
+}
+.modelbar .capacity,
+.effective,
+.foot,
+.actions,
+.pair summary,
+.notices {
+  color: var(--muted);
+  font-size: 13px;
+}
+.thread {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+}
+.measure {
+  max-width: 790px;
+  width: 94%;
+  margin-inline: auto;
+  min-width: 0;
+}
+.thread .measure {
+  height: 100%;
+  padding-top: 12px;
+}
+.thread .measure:after {
+  content: "";
+  display: block;
+  height: 22px;
+}
+.welcome {
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+.welcome > div {
+  width: 46px;
+  margin: 0 auto 8px;
+}
+.welcome h2 {
+  font-size: 28px;
+}
+.welcome a {
+  font-size: 14px;
+}
+.bottom {
+  position: relative;
+  padding: 10px 0 max(16px, env(safe-area-inset-bottom));
+}
+.composer {
+  display: block;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  background: var(--panel);
+  box-shadow: 0 4px 14px #00000009;
+}
+.composer:focus-within,
+.finder:focus-within {
+  border-color: var(--text);
+}
+.composer textarea {
+  display: block;
+  resize: none;
+  width: 100%;
+  font-size: 16px;
+  outline: none;
+  min-height: 55px;
+  field-sizing: content;
+  max-height: 22dvh;
+  margin-bottom: 8px;
+}
+.foot {
+  padding: 9px 3px 0;
+  font-size: 12px;
+}
+.effective,
+.modelbar .capacity,
+.foot button {
+  padding-block: 5px;
+}
+.latest {
+  display: flex;
+  margin: 0 auto 4px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.notices:not(:empty) {
+  padding: 5px 0 10px;
+  max-height: 15dvh;
+  overflow: auto;
+}
+.question {
+  margin: 0 0 6px auto;
+  border-radius: 12px;
+  background: var(--raised);
+  width: fit-content;
+  max-width: 85%;
+  padding: 12px 17px;
+  white-space: pre-wrap;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  gap: 4px 12px;
+}
+.actions.right {
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+.actions svg,
+.tool svg {
+  width: 16px;
+  height: 16px;
+}
+.actions button,
+.tool {
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
+}
+.lab button:hover:not(.solid),
+.snippet button:hover {
+  color: var(--text);
+}
+.pair {
+  margin-bottom: 30px;
+}
+.rich,
+.plain {
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.plain {
+  white-space: pre-wrap;
+}
+.rich p {
+  color: inherit;
+}
+.rich > * + * {
+  margin-top: 14px;
+}
+.rich h1,
+.rich h2,
+.rich h3,
+.rich h4 {
+  font-size: 19px;
+  font-weight: 600;
+}
+.rich ul,
+.rich ol {
+  list-style: revert;
+  padding-left: 22px;
+}
+.rich blockquote {
+  padding-left: 16px;
+  border-left: 3px solid var(--border);
+}
+.rich code {
+  font-size: 0.9em;
+}
+.snippet,
+.stats {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sidebar);
+  margin: 12px 0;
+  min-width: 0;
+}
+.snippet pre {
+  overflow: auto;
+  tab-size: 2;
+  padding: 10px 0;
+}
+.sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 6;
+  width: min(395px, 100%);
+  padding: 22px 22px max(32px, env(safe-area-inset-bottom));
+  border-left: 1px solid var(--line);
+  background: var(--sidebar);
+  overflow: auto;
+  height: 100dvh;
+}
+.sheet h2 {
+  font-size: 21px;
+}
+.sheet h3 {
+  font-weight: 600;
+}
+.sheet > * + *,
+.options > * + * {
+  margin-top: 20px;
+}
+.sheet > small,
+.options small,
+.options label:not(.row),
+.sheet code {
+  display: block;
+}
+.sheet input:not([type="checkbox"]),
+.sheet select,
+.sheet textarea {
+  display: block;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0;
+  width: 100%;
+  font-size: 16px;
+}
+.sheet textarea {
+  min-height: 96px;
+}
+.sheet select {
+  width: auto;
+}
+.sheet input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 21px;
+  height: 21px;
+}
+.history > div {
+  display: flex;
+  border-radius: 8px;
+  gap: 2px;
+  padding: 4px;
+}
+.history .current,
+.history > div:hover {
+  background: var(--raised);
+}
+.history button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 8px;
+  font-size: 14px;
+}
+.history button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.history button svg {
+  flex: none;
+}
+.sheet > .button {
+  width: 100%;
+}
+body:has([hidden] .lab) :is(.sheet, .drawer, .veil) {
+  visibility: hidden;
+}
+@media (max-width: 700px) {
+  .public .directory {
+    padding: 32px 0;
+  }
+  .labhead {
+    padding: 10px 4%;
+  }
+  .labhead h1 {
+    font-size: 20px;
+  }
+  .labhead .tools {
+    gap: 5px;
+  }
+  .labhead .button {
+    width: 40px;
+    padding: 0;
+  }
+  .labhead button span,
+  .lab .capacity svg {
+    display: none;
+  }
+  .modelbar {
+    padding: 8px 4%;
+    gap: 5px;
+  }
+  .pick {
+    max-width: calc(100% - 45px);
+    flex: 1 1 65%;
+  }
+  .pick select {
+    font-size: 13px;
+    width: 100%;
+  }
+  .modelbar > .button {
+    order: 1;
+  }
+  .modelbar > .status {
+    order: 2;
+    flex: 1 1 41%;
+  }
+  .modelbar > .capacity {
+    order: 3;
+  }
+  .measure {
+    width: 92%;
+  }
+  .welcome h2 {
+    font-size: 22px;
+  }
+  .welcome {
+    gap: 6px;
+  }
+  .welcome > div {
+    width: 34px;
+  }
+  .welcome p {
+    font-size: 14px;
+  }
+  .composer {
+    padding: 10px;
+  }
+  .composer .button {
+    min-height: 40px;
+    padding: 0 11px;
+  }
+  .foot {
+    flex-wrap: wrap;
+    gap: 2px;
+    font-size: 11px;
+  }
+  .bottom {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .thread .measure {
+    padding-top: 12px;
+  }
+  .modelcard {
+    padding: 16px;
+  }
+  .modelcard h2 {
+    font-size: 16px;
+  }
+  .modelcard .row {
+    flex-wrap: wrap;
+  }
+  .effective {
+    font-size: 12px;
+  }
+  .question {
+    max-width: 96%;
+  }
+}
+@media (max-height: 560px) {
+  .welcome > div,
+  .welcome p,
+  .foot {
+    display: none;
+  }
+  .labhead,
+  .modelbar {
+    padding-block: 4px;
+  }
+  .composer textarea {
+    min-height: 30px;
+    max-height: 10dvh;
+  }
+}
+
+/* Compact private directory: explicit track count prevents a lone card stretching. */
+.developer-directory {
+  max-width: none;
+  container-type: inline-size;
+}
+.developer-directory .modelgrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.developer-directory .modelcard {
+  padding: 16px;
+  gap: 8px;
+}
+.developer-directory .modelcard details {
+  margin-top: 4px;
+  padding: 10px 0 0;
+}
+.developer-directory .modelcard .button {
+  margin-top: 4px;
+  white-space: normal;
+}
+.developer-directory .modelcard h2 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.developer-directory .modelcard .row > * {
+  min-width: 0;
+}
+.developer-directory .modelcard .row > button {
+  flex-shrink: 0;
+}
+@container (max-width: 910px) {
+  .developer-directory .modelgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 580px) {
+  .developer-directory .modelgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.modelbar .pick {
+  flex: 0 1 270px;
+}
+.modelbar .pick select {
+  width: 100%;
+  min-width: 0;
+}
+.modelbar .route-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+}
+.modelbar .route-picker select {
+  min-width: 0;
+  max-width: min(210px, 65vw);
+  text-overflow: ellipsis;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--panel);
+}
+@media (max-width: 700px) {
+  .modelbar .pick {
+    flex: 1 1 50%;
+  }
+}

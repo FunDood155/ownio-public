@@ -1,0 +1,86 @@
+# Include inside nginx http {} ONLY after separate activation approval.
+# tailscaled terminates verified public HTTPS on 8443 and forwards locally.
+# Never point Funnel at the private 443 site, Central 8000 or WSS 8001.
+# Canonical web origin plus request target can exceed the default hash bucket.
+# Define once inside http {} (merge with any existing setting).
+map_hash_bucket_size 256;
+# Reject aliases, encoded/traversal paths, query strings, and other methods
+# using the ORIGINAL request target, before nginx location normalization.
+map "$request_method:$request_uri" $ownio_public_route {
+    default 0;
+    ~^GET:/v1/models$ 1;
+    ~^POST:/v1/chat/completions$ 1;
+    ~^GET:/public/catalog$ 1;
+    ~^POST:/public/playground$ 1;
+    ~^OPTIONS:/public/playground$ 1;
+    ~^POST:/account/browser/(register|login|logout|me|profile|password|delete|delete-authenticated|recovery-status|recover|keys|key-create|key-rename|key-revoke|usage|request|requests|analytics|export|catalog|apply|my-application|events|playground-ticket)$ 1;
+}
+# Exact origin on browser inference only, including proxy-generated 413/429/504.
+map "$request_method:$request_uri:$http_origin" $ownio_play_origin {
+    default "";
+    "POST:/public/playground:__OWNIO_WEB_ORIGIN__" "__OWNIO_WEB_ORIGIN__";
+    "OPTIONS:/public/playground:__OWNIO_WEB_ORIGIN__" "__OWNIO_WEB_ORIGIN__";
+}
+map $ownio_play_origin $ownio_play_expose {
+    default "X-Request-ID, Retry-After";
+    "" "";
+}
+# Funnel's local peer is NOT a trustworthy end-user IP. Global limits only;
+# application limits retain normal per-account quotas and authentication caps.
+limit_conn_zone $server_name zone=ownio_public_total:1m;
+limit_req_zone $server_name zone=ownio_public_rate:1m rate=20r/s;
+
+server {
+    listen 127.0.0.1:8080 default_server;
+    server_name __OWNIO_PUBLIC_HOST__;
+    if ($http_host != "__OWNIO_PUBLIC_HOST__:8443") { return 421; }
+    if ($ownio_public_route != 1) { return 404; }
+    if ($http_upgrade != "") { return 403; }
+    add_header Access-Control-Allow-Origin $ownio_play_origin always;
+    add_header Access-Control-Expose-Headers $ownio_play_expose always;
+    add_header Vary Origin always;
+    add_header Cache-Control "no-store" always;
+    access_log off;
+    error_log __PRIVATE_LOG_SINK__ crit;
+    client_max_body_size 32k;
+    client_body_timeout 10s;
+    client_header_timeout 10s;
+    keepalive_timeout 15s;
+    send_timeout 30s;
+    limit_conn ownio_public_total 64;
+    limit_conn_status 429;
+    limit_req zone=ownio_public_rate burst=32 nodelay;
+    limit_req_status 429;
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        # No inbound forwarding or proxy proof survives. Explicit allowlist.
+        proxy_pass_request_headers off;
+        proxy_set_header Host "__OWNIO_PUBLIC_HOST__:8443";
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Ownio-Proxy "__OWNIO_INGRESS_PROXY_SECRET__";
+        proxy_set_header X-Ownio-BFF $http_x_ownio_bff;
+        proxy_set_header Origin $http_origin;
+        proxy_set_header Sec-Fetch-Site $http_sec_fetch_site;
+        proxy_set_header X-Ownio-CSRF $http_x_ownio_csrf;
+        proxy_set_header X-Ownio-Server $http_x_ownio_server;
+        proxy_set_header X-Ownio-Ticket $http_x_ownio_ticket;
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header Cookie $http_cookie;
+        proxy_set_header Content-Type $http_content_type;
+        proxy_set_header Access-Control-Request-Method $http_access_control_request_method;
+        proxy_set_header Access-Control-Request-Headers $http_access_control_request_headers;
+        proxy_set_header Connection "";
+        proxy_hide_header Access-Control-Allow-Origin;
+        proxy_hide_header Access-Control-Expose-Headers;
+        proxy_hide_header Vary;
+        proxy_hide_header Cache-Control;
+        proxy_cache off;
+        proxy_buffering off;
+        proxy_request_buffering on;
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 15s;
+        proxy_read_timeout 450s;
+        proxy_intercept_errors off;
+    }
+}

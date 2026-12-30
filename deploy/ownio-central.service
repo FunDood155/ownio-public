@@ -1,0 +1,29 @@
+# Template only. Install as root only in authorized Task 022.
+[Unit]
+Description=Ownio Central (single managed cloud process)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ownio
+Group=ownio
+WorkingDirectory=/opt/ownio
+Environment=HOME=/var/lib/ownio
+EnvironmentFile=/etc/ownio/central.env
+StateDirectory=ownio
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/ownio/.venv/bin/python -m central --cloud
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=45s
+KillSignal=SIGTERM
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/ownio
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+# Python environments and caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and model data
+.env
+.env.*
+*.local
+local-config.*
+.ollama/
+models/
+*.gguf
+*.safetensors
+*.onnx
+
+# Test output
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+
+# Local gateway credentials, process locks, recovery state and operational metadata
+.ownio/
+requests-*.jsonl
+.ownio-central/
+.ownio-connector/
+
+# Console build and local browser tests
+frontend/node_modules/
+frontend/dist/
+frontend/dist-public/
+frontend/playwright-report/
+frontend/.vite/
+
+frontend/dist-cloud/

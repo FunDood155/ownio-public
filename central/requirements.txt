@@ -1,0 +1,12 @@
+-r ../gateway/requirements.txt
+websockets==17.3
+cryptography==51.0.1
+cffi==2.1.1 ; platform_python_implementation == "CPython"
+pycparser==3.12 ; platform_python_implementation == "CPython"
+pywin32==312 ; sys_platform == "win32"
+psutil==7.2.2
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4
+tzdata==2026.2 ; sys_platform == "win32"

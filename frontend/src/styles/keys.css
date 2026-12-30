@@ -1,0 +1,333 @@
+.credentials,
+.guide {
+  max-width: 1120px;
+  margin: auto;
+}
+.credentials .row,
+.credentials .tools,
+.guide .row {
+  flex-wrap: wrap;
+}
+.credentials .intro {
+  max-width: 68ch;
+}
+.credentials .key-setup {
+  padding: 10px 18px;
+}
+.key-setup .ghost {
+  padding: 0;
+}
+.key-setup a,
+.guide-links a {
+  font-size: 14px;
+  font-weight: 520;
+}
+.key-setup button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.key-setup ol {
+  display: grid;
+  gap: 14px;
+  margin: 10px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.key-setup li,
+.rotation {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  align-items: baseline;
+}
+.key-setup li svg,
+.rotation svg {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.key-setup input {
+  accent-color: var(--accent);
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.key-head {
+  margin: 32px 0 16px;
+}
+.key-head h2 {
+  font-size: 19px;
+}
+.credentials [role="alert"],
+.key-notice,
+.credentials .warning {
+  margin: 14px 0;
+  color: var(--warning);
+}
+.key-list {
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.key-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 85px 1fr 1fr 206px;
+  align-items: center;
+  padding: 18px 20px;
+  gap: 14px;
+  font-size: 13px;
+}
+.key-line + .key-line {
+  border-top: 1px solid var(--line);
+}
+.key-line strong {
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+.key-line code,
+.key-line small {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.key-line .tools {
+  gap: 0;
+  justify-content: flex-end;
+}
+.key-line .button {
+  padding: 0 9px;
+  font-size: 13px;
+}
+.key-line.headings {
+  color: var(--muted);
+  padding-block: 12px;
+  background: var(--sidebar);
+}
+.headings span:last-child {
+  text-align: right;
+  padding-right: 10px;
+}
+.key-status {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 10px;
+  width: fit-content;
+  font-size: 12px;
+}
+.key-line .key-caption {
+  display: none;
+}
+.key-empty {
+  text-align: center;
+  padding: 48px 18px;
+}
+.key-empty svg {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 14px;
+}
+.key-empty p {
+  margin: 10px auto 20px;
+}
+.key-note {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.rotation {
+  margin: 32px 0;
+  max-width: 70ch;
+}
+.rotation strong {
+  color: var(--text);
+}
+.key-dialog {
+  background: var(--panel);
+  color: var(--text);
+  width: min(460px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 80px #0003;
+}
+.key-dialog::backdrop {
+  background: #0009;
+}
+.key-dialog[open],
+.key-dialog dl {
+  display: grid;
+  gap: 15px;
+}
+.key-dialog dt {
+  text-transform: capitalize;
+}
+.key-dialog form {
+  margin: 0;
+}
+.key-dialog .tools {
+  justify-content: flex-end;
+}
+.key-dialog .risk {
+  background: var(--danger);
+  color: var(--canvas);
+}
+.key-value,
+.snippet {
+  background: var(--sidebar);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.key-value {
+  user-select: all;
+  display: block;
+  padding: 14px;
+  word-break: break-all;
+}
+.guide {
+  max-width: 840px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.guide section,
+.guide details[open] {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.guide h1 {
+  margin-top: 18px;
+}
+.guide h2 {
+  margin-top: 20px;
+  scroll-margin-top: 80px;
+}
+.guide summary {
+  cursor: pointer;
+}
+.guide-links,
+.languages {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+.languages {
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  z-index: 1;
+}
+.languages .button {
+  padding: 0 12px;
+}
+.guide section > strong,
+.snippet {
+  font:
+    13px/1.65 "Geist Mono Variable",
+    monospace;
+}
+.snippet .row {
+  background: var(--panel);
+  padding: 5px 16px;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid var(--line);
+  font:
+    14px "Geist Variable",
+    sans-serif;
+}
+.snippet pre {
+  overflow: auto;
+  padding: 16px;
+  max-height: 420px;
+}
+.guide > .button {
+  justify-self: start;
+}
+@container (max-width:850px) {
+  .key-line {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+  }
+  .key-line .tools {
+    grid-column: 1/-1;
+    justify-content: start;
+  }
+  .key-line .key-caption {
+    display: block;
+  }
+  .key-status {
+    justify-self: end;
+  }
+  .key-line.headings {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .credentials .key-setup {
+    padding: 12px 16px;
+  }
+  .key-setup > .row {
+    gap: 4px;
+  }
+  .key-setup > .row > a {
+    padding: 9px 0;
+  }
+  .key-head {
+    gap: 6px;
+  }
+  .key-head .tools {
+    margin-left: auto;
+  }
+  .languages .button {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .key-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .key-line > div:nth-child(n + 3) {
+    grid-column: 1/-1;
+  }
+  .key-line .button {
+    min-height: 44px;
+    padding: 0 7px;
+  }
+}
+.key-list article {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+.key-filter {
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+.key-filter label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.key-filter select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+.key-filter-empty {
+  padding: 20px;
+}
+.key-line > * {
+  min-width: 0;
+}
+.key-line strong {
+  overflow-wrap: anywhere;
+}
+.key-line .status {
+  font-size: 12px;
+}

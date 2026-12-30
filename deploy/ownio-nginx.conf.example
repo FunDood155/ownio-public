@@ -1,0 +1,55 @@
+# Include inside nginx http {}. Template only; substitute every placeholder.
+# Do not expose port 8000. Dedicated Connector WSS is NOT proxied here.
+limit_conn_zone $binary_remote_addr zone=ownio_per_ip:10m;
+limit_conn_zone $server_name zone=ownio_total:1m;
+
+server {
+    # Also supports IP certificates, whose clients may omit SNI.
+    # TLS name validation remains client-side; exact HTTP Host is enforced.
+    listen __OWNIO_LISTEN_IPV4__:443 ssl default_server;
+    server_name __OWNIO_HOST__;
+    ssl_certificate __BROWSER_TRUSTED_CHAIN__;
+    ssl_certificate_key __BROWSER_PRIVATE_KEY__;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # Reject unexpected HTTP Host even after a valid TLS SNI.
+    if ($http_host != "__OWNIO_HOST__") { return 421; }
+
+    access_log off;
+    # No request URL/body/headers or credentials in proxy error logs.
+    error_log __PRIVATE_LOG_SINK__ crit;
+    client_max_body_size 32k;
+    client_body_timeout 10s;
+    client_header_timeout 10s;
+    keepalive_timeout 15s;
+    send_timeout 30s;
+    limit_conn ownio_per_ip 32;
+    limit_conn ownio_total 128;
+    limit_conn_status 429;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Upgrade "";
+        proxy_set_header Host __OWNIO_HOST__;
+        proxy_set_header X-Forwarded-Proto https;
+        # Private root-readable config; exact match with Central env.
+        proxy_set_header X-Ownio-Proxy "__OWNIO_PROXY_SECRET__";
+        proxy_set_header X-Ownio-BFF "";
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Forwarded-For "";
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Port "";
+        proxy_set_header X-Real-IP "";
+        proxy_cache off;
+        proxy_buffering off;
+        proxy_request_buffering on;
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 15s;
+        # Bounded application queue (180s) plus inference (240s).
+        # SSE keepalives and chunks pass immediately; this is idle timeout.
+        proxy_read_timeout 450s;
+        proxy_intercept_errors off;
+    }
+}

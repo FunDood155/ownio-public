@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="840" viewBox="0 0 960 840" role="img" aria-labelledby="title desc">
+<title id="title">Ownio system architecture</title>
+<desc id="desc">Developer browsers use Vercel and a short control bridge or a one-use Playground capability. API clients use bearer keys. Both enter dedicated public HTTPS ingress and Central. Private administrators and contributors use private HTTPS. Central uses restricted PostgreSQL roles and exchanges jobs and results with enrolled Connectors over authenticated private WSS. Connectors access Ollama over loopback.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#34526b"/></marker><marker id="private" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#35665b"/></marker></defs>
+<rect width="960" height="840" rx="18" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#18283b">
+<text x="28" y="37" font-size="25" font-weight="700">Ownio architecture</text>
+<text x="932" y="36" font-size="15" text-anchor="end" fill="#526477">Self-hosted inference platform</text>
+<!-- Public zone -->
+<rect x="24" y="54" width="912" height="294" rx="12" fill="#edf4fc" stroke="#89a9cc" stroke-width="1.5"/>
+<text x="42" y="79" font-size="16" font-weight="700" fill="#345c85">PUBLIC HTTPS</text>
+<g fill="#ffffff" stroke="#95abc1" stroke-width="1.5">
+<rect x="48" y="92" width="330" height="48" rx="7"/>
+<rect x="624" y="92" width="288" height="48" rx="7"/>
+<rect x="48" y="176" width="330" height="54" rx="7"/>
+<rect x="48" y="266" width="330" height="60" rx="7"/>
+<rect x="422" y="266" width="490" height="60" rx="7"/>
+</g>
+<g font-size="19" font-weight="700" text-anchor="middle">
+<text x="213" y="122">Developer browser</text><text x="768" y="122">API client</text>
+<text x="213" y="198">Vercel frontend</text><text x="213" y="289">Short control bridge</text><text x="667" y="289">Dedicated HTTPS ingress</text>
+</g><g font-size="15" text-anchor="middle" fill="#526477">
+<text x="213" y="218">Public website / developer console</text>
+<text x="213" y="310">Authenticated, allowlisted routes</text><text x="667" y="310">API and Playground inference</text></g>
+<g fill="none" stroke="#34526b" stroke-width="2.2" marker-end="url(#arrow)">
+<path d="M213 140V176"/><path d="M213 230V266"/><path d="M378 296H422"/>
+<path d="M378 116H490V266"/><path d="M768 140V266"/>
+</g>
+<g font-size="16" fill="#34526b"><text x="503" y="171">One-use</text><text x="503" y="191">Playground</text><text x="503" y="211">capability</text><text x="781" y="202">Bearer API key</text></g>
+<!-- Operator and private management lanes -->
+<rect x="24" y="371" width="282" height="196" rx="12" fill="#edf7f4" stroke="#84b2a6" stroke-width="1.5"/>
+<text x="42" y="397" font-size="16" font-weight="700" fill="#35665b">PRIVATE TAILNET</text>
+<rect x="43" y="413" width="244" height="48" rx="7" fill="#fff" stroke="#95b9af" stroke-width="1.5"/>
+<rect x="43" y="492" width="244" height="54" rx="7" fill="#fff" stroke="#95b9af" stroke-width="1.5"/>
+<g text-anchor="middle" font-size="18" font-weight="700"><text x="165" y="443" font-size="17">Owner / admin / contributor</text><text x="165" y="514">Private management</text></g>
+<text x="165" y="534" text-anchor="middle" font-size="15" fill="#526477">HTTPS + application auth</text>
+<rect x="330" y="371" width="606" height="196" rx="12" fill="#eef1f5" stroke="#a4b0bf" stroke-width="1.5"/>
+<text x="348" y="397" font-size="16" font-weight="700" fill="#536576">OPERATOR-CONTROLLED HOST</text>
+<rect x="353" y="413" width="560" height="133" rx="9" fill="#fff" stroke="#8094aa" stroke-width="1.6"/>
+<text x="633" y="446" text-anchor="middle" font-size="24" font-weight="700">Central</text>
+<text x="633" y="473" text-anchor="middle" font-size="17" fill="#526477">FastAPI · authentication · admission · quotas</text>
+<text x="633" y="499" text-anchor="middle" font-size="17" fill="#526477">Bounded scheduling · routing · reporting</text>
+<text x="633" y="525" text-anchor="middle" font-size="16" fill="#526477">One active scheduler</text>
+<g fill="none" stroke="#34526b" stroke-width="2.2" marker-end="url(#arrow)"><path d="M667 326V413"/></g>
+<g fill="none" stroke="#35665b" stroke-width="2.2" marker-end="url(#private)"><path d="M165 461V492"/><path d="M287 519H353"/></g>
+<!-- Private contributor fleet -->
+<rect x="24" y="625" width="580" height="190" rx="12" fill="#edf7f4" stroke="#84b2a6" stroke-width="1.5"/>
+<text x="585" y="652" text-anchor="end" font-size="16" font-weight="700" fill="#35665b">PRIVATE TAILNET / ENROLLED HARDWARE</text>
+<rect x="43" y="675" width="233" height="94" rx="8" fill="#fff" stroke="#95b9af" stroke-width="1.5"/>
+<rect x="350" y="675" width="235" height="94" rx="8" fill="#fff" stroke="#95b9af" stroke-width="1.5"/>
+<g text-anchor="middle"><text x="159" y="709" font-weight="700" font-size="21">Connector</text><text x="159" y="734" font-size="16" fill="#526477">Enrolled machine agent</text><text x="467" y="709" font-weight="700" font-size="21">Ollama</text><text x="467" y="734" font-size="16" fill="#526477">Local inference runtime</text></g>
+<path d="M276 722H350" fill="none" stroke="#35665b" stroke-width="2.2" marker-end="url(#private)"/>
+<text x="313" y="710" text-anchor="middle" font-size="13" fill="#35665b">Loopback</text>
+<text x="314" y="794" text-anchor="middle" font-size="15" fill="#526477">Raw runtime is not exposed to the internet</text>
+<path d="M449 546V588H159V675" fill="none" stroke="#35665b" stroke-width="2.2" marker-start="url(#private)" marker-end="url(#private)"/>
+<text x="304" y="611" text-anchor="middle" font-size="16" font-weight="700" fill="#35665b">Authenticated private WSS</text>
+<!-- Managed data plane -->
+<rect x="628" y="625" width="308" height="190" rx="12" fill="#f3f0fa" stroke="#b1a4cd" stroke-width="1.5"/>
+<text x="646" y="652" font-size="16" font-weight="700" fill="#6b5890">MANAGED DATABASE</text>
+<rect x="650" y="675" width="264" height="114" rx="8" fill="#fff" stroke="#b1a4cd" stroke-width="1.5"/>
+<g text-anchor="middle"><text x="782" y="709" font-size="21" font-weight="700">Supabase PostgreSQL</text><text x="782" y="735" font-size="16" fill="#526477">Restricted roles · V7 schema</text><text x="782" y="760" font-size="15" fill="#526477">Accounts, quotas, audits, metadata</text></g>
+<path d="M899 546V675" fill="none" stroke="#34526b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="887" y="603" text-anchor="end" font-size="16" fill="#34526b">TLS / restricted roles</text>
+</g></svg>
